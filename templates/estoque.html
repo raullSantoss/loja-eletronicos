@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">{{ titulo }}</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('admin') }}">Admin</a>
+            <a href="{{ url_for('index') }}">Home</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <a class="btn" href="{{ url_for('admin') }}">← Voltar</a>
+    <h2 style="margin-top:1rem">{{ titulo }}</h2>
+
+    {% if movimentos %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Eletrônico</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in movimentos %}
+            {% if m|length >= 6 %}
+                {% set mid = m[0] %}
+                {% set nome = m[2] %}
+                {% set entrada = m[3] %}
+                {% set saida = m[4] %}
+                {% set data = m[5] %}
+            {% elif m|length == 4 %}
+                {% set mid = m[0] %}
+                {% set nome = titulo %}
+                {% set entrada = m[1] %}
+                {% set saida = m[2] %}
+                {% set data = m[3] %}
+            {% else %}
+                {% set mid = m[0] %}
+                {% set nome = '—' %}
+                {% set entrada = 0 %}
+                {% set saida = 0 %}
+                {% set data = '' %}
+            {% endif %}
+            <tr>
+                <td>{{ mid }}</td>
+                <td>{{ nome }}</td>
+                <td>{{ entrada }}</td>
+                <td>{{ saida }}</td>
+                <td>{{ data }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Nenhum movimento de estoque encontrado (ou a tabela <code>estoque</code> não existe).</p>
+    {% endif %}
+</main>
+</body>
+</html>

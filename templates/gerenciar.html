@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerenciar Estoque</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">Gerenciar Estoque</div>
+        <nav class="nav-links">
+            <a href="{{ url_for('admin') }}">Admin</a>
+            <a href="{{ url_for('index') }}">Home</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <a class="btn" href="{{ url_for('admin') }}">← Voltar</a>
+    <section class="hero" style="margin-top:1rem;">
+        <div class="info">
+            <h1>{{ produto_nome }}</h1>
+            <p>Estoque atual: <strong{% if estoque_atual <= 5 %} style="color:#ff6b6b; font-weight:600;"{% elif estoque_atual >= 50 %} style="color:#28a745; font-weight:600;"{% endif %}>{{ estoque_atual }}</strong></p>
+        </div>
+    </section>
+
+    {% if error %}
+        <div style="color:#ff6b6b; margin:0.8rem 0;">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="action">Ação</label>
+        <select id="action" name="action">
+            <option value="add">Adicionar</option>
+            <option value="remove" selected>Remover</option>
+        </select>
+
+    <label for="qty">Quantidade</label>
+    <input id="qty" name="qty" type="number" min="1" value="1" required>
+
+
+
+        <div style="margin-top:0.6rem; display:flex; gap:0.5rem;">
+            <button class="btn" type="submit">Aplicar</button>
+            <a class="btn secondary" href="{{ url_for('admin') }}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

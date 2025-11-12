@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if eletronico %}{{ eletronico[1] }} - Detalhes{% else %}Detalhes{% endif %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">{{ eletronico[1] }}</div>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('admin') }}">Admin</a>
+                <a href="{{ url_for('login') }}">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="detalhes">
+            {% if eletronico %}
+                {% if eletronico[2] %}
+                    <img src="{{ eletronico[2] }}" alt="{{ eletronico[1] }}">
+                {% endif %}
+                <div>
+                    <h2>{{ eletronico[1] }}</h2>
+                    <p>{{ eletronico[3] }}</p>
+                    <a class="btn" href="{{ url_for('index') }}">Voltar</a>
+                </div>
+            {% else %}
+                <div style="padding:1rem;">
+                    <h2>Eletrônico não encontrado</h2>
+                    <p>O item que você tentou acessar não existe ou foi removido.</p>
+                    <a class="btn" href="{{ url_for('index') }}">Voltar à lista</a>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loja Eletrônicos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">Eletrônicos</div>
+            <nav class="nav-links">
+                <span style="color: #fff; margin-right: 1rem;">Olá, {{ username }}</span>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('admin') }}">Admin</a>
+                <a href="{{ url_for('login') }}">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="info">
+                <h1>Os melhores eletrônicos com ofertas especiais</h1>
+                <p>Confira nossa seleção — qualidade, garantia e entrega rápida.</p>
+            </div>
+        </section>
+        <div class="search-row">
+            <form method="get" action="{{ url_for('index') }}" class="search-bar">
+                <input type="search" name="q" placeholder="Buscar produtos por nome ou descrição" value="{{ q|default('') }}" aria-label="Buscar produtos">
+                <button class="btn search-btn" type="submit">Buscar</button>
+                {% if q %}
+                    <a class="btn secondary clear-btn" href="{{ url_for('index') }}">Limpar</a>
+                {% endif %}
+            </form>
+        </div>
+        <div class="grid">
+            {% if eletronicos|length == 0 and q %}
+                <div style="padding:1rem; color:#666;">Nenhum produto encontrado para "{{ q }}".</div>
+            {% endif %}
+            {% for id, nome, imagem, descricao in eletronicos %}
+            <div class="card">
+                <img src="{{ imagem }}" alt="{{ nome }}">
+                <h2>{{ nome }}</h2>
+                <p>{{ descricao }}</p>
+                <div class="actions">
+                    <a class="btn" href="{{ url_for('detalhes', eletronico_id=id) }}">Detalhes</a>
+                    <a class="btn secondary" href="{{ url_for('admin') }}">Admin</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

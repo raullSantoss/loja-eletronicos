@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Eletrônicos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <div class="header-inner" style="display: flex; justify-content: space-between; align-items: center; padding: 0 1rem;">
+        <h1>Área Administrativa</h1>
+        <span style="color: #666;">Olá, {{ username }}</span>
+    </div>
+</header>
+<main>
+    <a class="btn" href="{{ url_for('novo') }}">+ Novo Eletrônico</a>
+    <a class="btn secondary" href="{{ url_for('index') }}">Página principal</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Imagem</th>
+                <th>Descrição</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+                <th>Em estoque</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        {# iterate rows generically to handle presence/absence of estoque column #}
+        {% for row in eletronicos %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>
+                    {% if row[2] %}
+                        <img src="{{ row[2] }}" width="80">
+                    {% endif %}
+                </td>
+                <td>{{ row[3] }}</td>
+                <td>{% if row|length > 4 %}{{ row[4] }}{% else %}0{% endif %}</td>
+                <td>{% if row|length > 5 %}{{ row[5] }}{% else %}0{% endif %}</td>
+                {% set estoque = (row[4] if row|length > 4 else 0) - (row[5] if row|length > 5 else 0) %}
+                <td{% if estoque <= 5 %} style="color:#ff6b6b; font-weight:600;"{% elif estoque >= 50 %} style="color:#28a745; font-weight:600;"{% endif %}>{{ estoque }}</td>
+                <td>
+                    <a class="btn" href="{{ url_for('editar', eletronico_id=row[0]) }}">Editar</a>
+                    <a class="btn btn-warning" href="{{ url_for('gerenciar', eletronico_id=row[0]) }}">gerenciar</a>
+                    <a class="btn secondary" href="{{ url_for('estoque_eletronico', eletronico_id=row[0]) }}">Movimentos</a>
+                    <a class="btn danger" href="{{ url_for('excluir', eletronico_id=row[0]) }}" onclick="return confirm('Tem certeza que deseja excluir este item?')">Excluir</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
